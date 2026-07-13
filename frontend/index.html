@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="loginView" class="view login-view">
+      <div class="card login-card">
+        <div class="icon-wrap"><i class="fa-solid fa-calendar-check"></i></div>
+        <h1>Attendance System</h1>
+        <p>Sign in to continue</p>
+        <form id="loginForm">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          <button class="btn btn-primary" type="submit">Sign In</button>
+        </form>
+        <p id="loginError" class="error"></p>
+      </div>
+    </section>
+
+    <section id="mainView" class="view hidden">
+      <header class="topbar">
+        <h2 id="viewTitle">Dashboard</h2>
+        <button id="logoutBtn" class="icon-btn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </header>
+
+      <main>
+        <section id="dashboardPanel" class="panel">
+          <div class="stats-grid">
+            <div class="stat-card blue"><span>Total Students</span><strong id="totalStudents">0</strong></div>
+            <div class="stat-card green"><span>Present Today</span><strong id="presentToday">0</strong></div>
+            <div class="stat-card red"><span>Absent Today</span><strong id="absentToday">0</strong></div>
+            <div class="stat-card yellow"><span>Late Arrivals</span><strong id="lateArrivals">0</strong></div>
+          </div>
+          <div class="card">
+            <h3>Recent Activity</h3>
+            <ul id="recentActivity" class="activity-list"></ul>
+          </div>
+        </section>
+
+        <section id="markPanel" class="panel hidden">
+          <div class="stats-grid">
+            <div class="stat-card plain"><span>Total</span><strong id="markTotal">0</strong></div>
+            <div class="stat-card green"><span>Present</span><strong id="markPresent">0</strong></div>
+        <div class="stat-card yellow"><span>Late</span><strong id="markLate">0</strong></div>
+            <div class="stat-card red"><span>Absent</span><strong id="markAbsent">0</strong></div>
+          </div>
+          <input id="searchInput" class="search" placeholder="Search by name..." />
+          <div id="studentList"></div>
+          <div class="mark-actions">
+            <button id="clearAttendanceBtn" class="btn btn-secondary">
+              <i class="fa-solid fa-eraser"></i> Clear
+            </button>
+            <button id="saveAttendanceBtn" class="btn btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save Attendance
+            </button>
+          </div>
+        </section>
+
+        <section id="recordsPanel" class="panel hidden">
+      <div class="stats-grid">
+        <div class="stat-card green"><span>Present</span><strong id="recordsPresent">0</strong></div>
+        <div class="stat-card red"><span>Absent</span><strong id="recordsAbsent">0</strong></div>
+        <div class="stat-card yellow"><span>Late</span><strong id="recordsLate">0</strong></div>
+      </div>
+
+      <div class="card records-header">
+        <div class="records-controls">
+          <label class="control">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Select Date</span>
+            <input type="date" id="recordDate" />
+          </label>
+
+          <label class="control">
+            <i class="fa-solid fa-filter"></i>
+            <span>Filter by Status</span>
+            <select id="recordStatus">
+              <option value="all">All Status</option>
+              <option value="present">Present</option>
+              <option value="absent">Absent</option>
+              <option value="late">Late</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="records-actions">
+          <button id="applyFilterBtn" class="btn btn-secondary">Show</button>
+          <button id="exportBtn" class="btn btn-primary records-export">
+            <i class="fa-solid fa-file-export"></i> Export
+          </button>
+        </div>
+      </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="dashboardPanel"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></button>
+        <button class="nav-btn" data-target="markPanel"><i class="fa-solid fa-square-check"></i><span>Mark</span></button>
+        <button class="nav-btn" data-target="recordsPanel"><i class="fa-solid fa-clipboard-list"></i><span>Records</span></button>
+      </nav>
+    </section>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
