@@ -1,3 +1,6 @@
+-- Attendance Marking System - Database Schema
+-- Run this in MySQL/phpMyAdmin to set up the database.
+
 CREATE DATABASE IF NOT EXISTS attendance_system;
 USE attendance_system;
 
@@ -28,15 +31,9 @@ CREATE TABLE IF NOT EXISTS attendance_records (
     UNIQUE KEY unique_student_date (student_id, attendance_date)
 );
 
--- Ensure existing installs get the new ENUM value.
-ALTER TABLE attendance_records
-  MODIFY status ENUM('present', 'absent', 'late') NOT NULL;
-
--- Reset demo data so the UI shows only the English names below.
--- Use DELETE (not TRUNCATE) because MySQL blocks TRUNCATE on FK-referenced tables.
-DELETE FROM attendance_records;
-DELETE FROM students;
-
+-- Demo seed data (safe to remove or replace with real records)
+-- NOTE: password is stored in plaintext for demo purposes only.
+-- Use a hashing library (e.g. bcrypt/werkzeug.security) before any real deployment.
 INSERT INTO users (full_name, email, password)
 VALUES ('Admin User', 'admin@attendance.com', 'admin123')
 ON DUPLICATE KEY UPDATE full_name = VALUES(full_name);
